@@ -110,6 +110,13 @@ $current_language = get_locale();
                 </a> 
             </div>
             
+            <!-- Digital India Logo -->
+            <div class="top-item">
+                <a target="_blank" title="<?php echo __('External site that opens in a new window', 'srft-theme' ); ?>" onclick="return check_url();" href="https://pgportal.gov.in/Signin">
+                    <img src="<?php bloginfo('template_url'); ?>/images/samadhan_didi.png"  alt="Swach Bharat Logo" style="height: 40px; width: auto;">
+                </a> 
+            </div>
+            
 
                         <!-- Utility Container -->
             <div class="utility-container" style="display: flex; align-items: center; gap: 15px;">    
