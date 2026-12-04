@@ -1115,6 +1115,12 @@ body {
   background-repeat: no-repeat; /* Prevent image repetition */
 }
 
+.samadhan-logo {
+    height: 60px;
+    width: auto;
+}
+
+
 .search-box {
   width: auto;
   max-width: 300px;
@@ -12142,6 +12148,10 @@ ul li input[type="checkbox"]:checked ~ i:after {
   .text-box {
     font-size: 16px; /* Adjusted font size */
   }
+
+  .samadhan-logo {
+        height: 40px;
+    }
 
   .img_card {
     width: 100%;
