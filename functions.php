@@ -1742,7 +1742,28 @@ add_filter('wp_handle_upload_prefilter', function($file){
  */
 function srfti_secure_acf_value( $value, $post_id, $field ) {
 
-    /*
+    file_put_contents(
+        '/tmp/srfti-acf-debug.log',
+        date( 'Y-m-d H:i:s' ) .
+        ' | ACF FUNCTION CALLED' .
+        ' | Field: ' . ( $field['name'] ?? 'UNKNOWN' ) .
+        ' | Type: ' . ( $field['type'] ?? 'UNKNOWN' ) .
+        ' | Post ID: ' . $post_id .
+        ' | Post Type: ' . get_post_type( $post_id ) .
+        ' | Value: ' . substr( (string) $value, 0, 1000 ) .
+        PHP_EOL,
+        FILE_APPEND
+    );
+
+    error_log( '========== SRFTI ACF DIAGNOSTIC ==========' );
+    error_log( 'FIELD NAME: ' . ( $field['name'] ?? 'UNKNOWN' ) );
+    error_log( 'FIELD TYPE: ' . ( $field['type'] ?? 'UNKNOWN' ) );
+    error_log( 'POST ID: ' . $post_id );
+    error_log( 'POST TYPE: ' . get_post_type( $post_id ) );
+    error_log( 'VALUE BEFORE SANITIZATION: ' . substr( (string) $value, 0, 1500 ) );
+
+   //$value = preg_replace( '/(\s[\w:-]+)=&quot;(.*?)&quot;/s', '$1="$2"', $value ); 
+   /*
      * ---------------------------------------------------------
      * Ignore empty values
      * ---------------------------------------------------------
@@ -1751,7 +1772,7 @@ function srfti_secure_acf_value( $value, $post_id, $field ) {
         return $value;
     }
 
-
+   
     /*
      * ---------------------------------------------------------
      * SOCIAL CPT -> embed_code
@@ -1845,7 +1866,27 @@ function srfti_secure_acf_value( $value, $post_id, $field ) {
          *
          * wp_kses() will remove attributes/tags not in $allowed.
          */
+        
+           // Remove incorrectly encoded quotation marks inside HTML attributes.
+$value = preg_replace(
+    '/(=\s*")&quot;/i',
+    '$1',
+    $value
+);
+
+$value = preg_replace(
+    '/&quot;("(?=\s|>))/i',
+    '$1',
+    $value
+);
+
+$value = wp_kses( $value, $allowed );
+
+        error_log( 'AFTER QUOTE NORMALIZATION: ' . substr( $value, 0, 1500 ) );
+
         $value = wp_kses( $value, $allowed );
+
+        error_log( 'AFTER WP_KSES: ' . substr( $value, 0, 1500 ) );
 
 
         /*
@@ -1878,6 +1919,7 @@ function srfti_secure_acf_value( $value, $post_id, $field ) {
                     'instagram.com',
                     'www.instagram.com',
                     'platform.x.com',
+                    'platform.twitter.com',
                 );
 
                 if ( ! in_array( $host, $trusted_hosts, true ) ) {
