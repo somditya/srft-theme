@@ -2081,11 +2081,19 @@ add_filter('the_generator', '__return_empty_string');
  * 2. Remove version query strings from CSS/JS
  * Prevents technology disclosure.
  * -------------------------------------------------------------------- */
-function srfti_remove_version_strings($src){
-    if (strpos($src, 'ver=')) {
-        $src = remove_query_arg('ver', $src);
+function srfti_remove_version_strings( $src ) {
+    // The dashboard and block editor need real versions for cache-busting.
+    if ( is_admin() ) {
+        return $src;
     }
-    return $src;
+    // Front end: hide the real version but keep cache-busting working.
+    return preg_replace_callback(
+        '/([?&]ver=)([^&]*)/',
+        function ( $m ) {
+            return $m[1] . substr( md5( $m[2] . wp_salt() ), 0, 10 );
+        },
+        $src
+    );
 }
 add_filter('style_loader_src', 'srfti_remove_version_strings', 999);
 add_filter('script_loader_src', 'srfti_remove_version_strings', 999);
@@ -2093,15 +2101,13 @@ add_filter('script_loader_src', 'srfti_remove_version_strings', 999);
 /* -----------------------------------------------------------------------
  * 3. Disable REST API User Enumeration
  * -------------------------------------------------------------------- */
-add_filter('rest_endpoints', function($endpoints){
-
-    if(isset($endpoints['/wp/v2/users'])){
-        unset($endpoints['/wp/v2/users']);
+add_filter( 'rest_endpoints', function ( $endpoints ) {
+    if ( ! is_user_logged_in() ) {
+        unset( $endpoints['/wp/v2/users'] );
+        unset( $endpoints['/wp/v2/users/(?P<id>[\d]+)'] );
     }
-
     return $endpoints;
-
-});
+} );
 
 /* -----------------------------------------------------------------------
  * 4. Disable XML-RPC
