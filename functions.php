@@ -1867,26 +1867,17 @@ function srfti_secure_acf_value( $value, $post_id, $field ) {
          * wp_kses() will remove attributes/tags not in $allowed.
          */
         
-           // Remove incorrectly encoded quotation marks inside HTML attributes.
-$value = preg_replace(
-    '/(=\s*")&quot;/i',
-    '$1',
-    $value
-);
+        /*
+ * ACF admin form submissions contain WordPress-added slashes.
+ * Sanitize an unslashed copy.
+ */
+$srfti_embed_form_save = doing_action( 'acf/save_post' );
 
-$value = preg_replace(
-    '/&quot;("(?=\s|>))/i',
-    '$1',
-    $value
-);
+if ( $srfti_embed_form_save ) {
+    $value = wp_unslash( $value );
+}
 
 $value = wp_kses( $value, $allowed );
-
-        error_log( 'AFTER QUOTE NORMALIZATION: ' . substr( $value, 0, 1500 ) );
-
-        $value = wp_kses( $value, $allowed );
-
-        error_log( 'AFTER WP_KSES: ' . substr( $value, 0, 1500 ) );
 
 
         /*
