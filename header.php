@@ -509,6 +509,16 @@ $current_language = get_locale();
                      <?php echo __('Memorandum of Association', 'srft-theme'); ?>
                      </a>
                    </li>
+                   <li role="none" class="dropdown-link">
+                     <a role="menuitem" tabindex="-1" href="https://srfti.ac.in/wp-content/uploads/2024/09/FINANCIAL-BYE-LAWS-OF-SRFTI-.pdf" target="_blank" rel="noopener noreferrer">
+                     <?php echo __('Financial Byelaws', 'srft-theme'); ?>
+                     </a>
+                   </li>
+                   <li role="none" class="dropdown-link">
+                     <a role="menuitem" tabindex="-1" href="https://srfti.ac.in/wp-content/uploads/2024/09/SERVICE-BYE-LAWS.pdf" target="_blank" rel="noopener noreferrer">
+                     <?php echo __('Service Byelaws', 'srft-theme'); ?>
+                     </a>
+                   </li>
                     <li role="none" class="dropdown-link">
                     <a role="menuitem" tabindex="-1"  href="<?php if ($current_language === 'en_US') {echo esc_url(site_url('/tender/'));
                     } else {echo esc_url(site_url('/hi/निविदा/'));
