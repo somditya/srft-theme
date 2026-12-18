@@ -505,6 +505,11 @@ $current_language = get_locale();
                        { echo esc_url(site_url('/नगरक-अधकर-पतर/'));} ?>"><?php echo __('Citizen Charter', 'srft-theme' ); ?></a>
                     </li>
                     <li role="none" class="dropdown-link">
+                     <a role="menuitem" tabindex="-1" href="https://srfti.ac.in/wp-content/uploads/2025/02/Final-revised-MoA-SRFTI.pdf" target="_blank" rel="noopener noreferrer">
+                     <?php echo __('Memorandum of Association', 'srft-theme'); ?>
+                     </a>
+                   </li>
+                    <li role="none" class="dropdown-link">
                     <a role="menuitem" tabindex="-1"  href="<?php if ($current_language === 'en_US') {echo esc_url(site_url('/tender/'));
                     } else {echo esc_url(site_url('/hi/निविदा/'));
                     } ?>"><?php echo __('Tenders', 'srft-theme' ); ?></a>
